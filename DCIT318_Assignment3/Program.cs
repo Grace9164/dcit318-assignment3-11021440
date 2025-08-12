@@ -1,36 +1,55 @@
 ﻿using System;
 
-class Program
+namespace DCITAssignment
 {
-    static void Main(string[] args)
+    internal class Program
     {
-        while (true)
+        static void Main(string[] args)
         {
-            Console.WriteLine("\n=== DCIT 318 Assignment 3 ===");
-            Console.WriteLine("1. Question 1 - Student Grade Calculator");
-            Console.WriteLine("2. Question 2 - Ticket Price Calculator");
-            Console.WriteLine("3. Question 3 - Triangle Type Identifier");
-            Console.WriteLine("0. Exit");
-            Console.Write("Select an option: ");
-            
-            string choice = Console.ReadLine();
-
-            switch (choice)
+            while (true)
             {
-                case "1":
-                    Question1.Run();
-                    break;
-                case "2":
-                    Question2.Run();
-                    break;
-                case "3":
-                    Question3.Run();
-                    break;
-                case "0":
-                    return;
-                default:
-                    Console.WriteLine("Invalid choice, try again.");
-                    break;
+                Console.Clear();
+                Console.WriteLine("=== DCIT 318 Assignment 2 Main Menu ===");
+                Console.WriteLine("1. Finance Management System");
+                Console.WriteLine("2. Healthcare System");
+                Console.WriteLine("3. Warehouse Inventory System");
+                Console.WriteLine("4. Student Grading System");
+                Console.WriteLine("5. Inventory Logging System");
+                Console.WriteLine("6. Exit");
+                Console.Write("Select an option: ");
+
+                string choice = Console.ReadLine();
+
+                switch (choice)
+                {
+                    case "1":
+                        var financeSystem = new FinanceManagementSystem();
+                        financeSystem.Run();
+                        break;
+                    case "2":
+                        var healthcareSystem = new HealthcareSystem();
+                        healthcareSystem.Run();
+                        break;
+                    case "3":
+                        var warehouseSystem = new WarehouseInventorySystem();
+                        warehouseSystem.Run();
+                        break;
+                    case "4":
+                        var gradingSystem = new StudentGradingSystem();
+                        gradingSystem.Run();
+                        break;
+                    case "5":
+                        var inventoryLogSystem = new InventoryLoggingSystem();
+                        inventoryLogSystem.Run();
+                        break;
+                    case "6":
+                        Console.WriteLine("Exiting program...");
+                        return;
+                    default:
+                        Console.WriteLine("Invalid option. Press Enter to try again.");
+                        Console.ReadLine();
+                        break;
+                }
             }
         }
     }
